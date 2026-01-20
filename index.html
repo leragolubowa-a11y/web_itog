@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gusto Italiano - Ресторан итальянской кухни</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍝</text></svg>">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1><i class="fas fa-utensils"></i> Gusto Italiano</h1>
+                <p class="tagline">Настоящая итальянская кухня с доставкой</p>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="#menu" class="active"><i class="fas fa-book"></i> Меню</a></li>
+                    <li><a href="#cart"><i class="fas fa-shopping-cart"></i> Корзина <span id="cart-count">0</span></a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle"></i> О нас</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Насладитесь вкусом Италии</h2>
+                    <p>Свежие пасты, ароматные пиццы и традиционные десерты с доставкой на дом</p>
+                    <a href="#menu" class="btn-primary">Смотреть меню</a>
+                </div>
+                <div class="hero-image">
+                    <div class="food-image"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu" class="menu-section">
+            <div class="container">
+                <h2 class="section-title">Наше меню</h2>
+                <div class="category-filter">
+                    <button class="category-btn active" data-category="all">Все блюда</button>
+                    <button class="category-btn" data-category="pizza">Пицца</button>
+                    <button class="category-btn" data-category="pasta">Паста</button>
+                    <button class="category-btn" data-category="salad">Салаты</button>
+                    <button class="category-btn" data-category="dessert">Десерты</button>
+                    <button class="category-btn" data-category="drink">Напитки</button>
+                </div>
+                
+                <div class="menu-items" id="menu-items">
+                    <!-- Здесь будут элементы меню -->
+                </div>
+            </div>
+        </section>
+
+        <section id="cart" class="cart-section">
+            <div class="container">
+                <h2 class="section-title">Ваша корзина</h2>
+                <div class="cart-container">
+                    <div class="cart-items" id="cart-items">
+                        <div class="empty-cart-message">
+                            <i class="fas fa-shopping-basket"></i>
+                            <p>Ваша корзина пуста</p>
+                            <p>Добавьте блюда из меню</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <h3>Итог заказа</h3>
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Количество блюд:</span>
+                                <span id="total-items">0</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Стоимость заказа:</span>
+                                <span id="total-price">0 ₽</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>Время приготовления:</span>
+                                <span id="total-time">0 мин</span>
+                            </div>
+                            <div class="summary-row total">
+                                <span>Итого к оплате:</span>
+                                <span id="final-price">0 ₽</span>
+                            </div>
+                        </div>
+                        <button class="btn-checkout" id="checkout-btn" disabled>
+                            <i class="fas fa-credit-card"></i> Оформить заказ
+                        </button>
+                        <button class="btn-clear" id="clear-cart">
+                            <i class="fas fa-trash-alt"></i> Очистить корзину
+                        </button>
+                        
+                        <div class="delivery-info">
+                            <h4><i class="fas fa-clock"></i> Информация о приготовлении</h4>
+                            <p>Время приготовления указано для каждого блюда и суммируется при заказе нескольких позиций.</p>
+                            <p>Минимальное время заказа: <strong>20 минут</strong>.</p>
+                            <p>Доставка осуществляется в течение <strong>30-60 минут</strong> после приготовления.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2 class="section-title">О нашем ресторане</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Gusto Italiano — это семейный ресторан итальянской кухни, основанный в 2010 году. Мы готовим блюда по традиционным рецептам, используя только свежие и качественные ингредиенты.</p>
+                        <p>Наша пицца готовится в дровяной печи, паста изготавливается ежедневно вручную, а соусы варятся по секретным рецептам наших шеф-поваров.</p>
+                        <div class="contact-info">
+                            <h3><i class="fas fa-clock"></i> Часы работы</h3>
+                            <p>Пн-Чт: 10:00 - 23:00</p>
+                            <p>Пт-Сб: 10:00 - 00:00</p>
+                            <p>Вс: 11:00 - 22:00</p>
+                            
+                            <h3><i class="fas fa-phone"></i> Контакты</h3>
+                            <p>Телефон: +7 (495) 123-45-67</p>
+                            <p>Адрес: Москва, ул. Итальянская, д. 15</p>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <div class="restaurant-image"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3><i class="fas fa-utensils"></i> Gusto Italiano</h3>
+                    <p>Искусство итальянской кухни</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Быстрые ссылки</h4>
+                    <ul>
+                        <li><a href="#menu">Меню</a></li>
+                        <li><a href="#cart">Корзина</a></li>
+                        <li><a href="#about">О нас</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Gusto Italiano. Все права защищены.</p>
+                <p>Сайт создан в учебных целях</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно оформления заказа -->
+    <div class="modal" id="order-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2><i class="fas fa-check-circle"></i> Заказ оформлен!</h2>
+            <div class="order-summary">
+                <p>Ваш заказ успешно оформлен и передан на кухню.</p>
+                <div class="order-details">
+                    <p><strong>Номер заказа:</strong> <span id="order-number">15478</span></p>
+                    <p><strong>Время приготовления:</strong> <span id="order-time">0 мин</span></p>
+                    <p><strong>Примерное время доставки:</strong> <span id="delivery-time">0 мин</span></p>
+                    <p><strong>Итоговая сумма:</strong> <span id="order-total">0 ₽</span></p>
+                </div>
+                <p class="order-note">С вами свяжется наш оператор для подтверждения заказа.</p>
+                <button class="btn-primary" id="close-modal-btn">Понятно, спасибо!</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="menu-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
